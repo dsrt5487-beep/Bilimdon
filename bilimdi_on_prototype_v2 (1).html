@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2457d6">
+<title>Bilimdon — ta'lim platformasi</title>
+<style>
+:root{--blue:#2457d6;--navy:#173b9b;--bg:#f3f6ff;--ink:#17233d;--muted:#66738d;--line:#e3e9f5;--green:#168653;--red:#c53d4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#173b9b,#3978f6);color:#fff;padding:20px 18px 26px}
+.wrap{max-width:1050px;margin:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:24px;font-weight:900}.tag{font-size:13px;opacity:.9}
+main{max-width:1050px;margin:22px auto;padding:0 16px}.welcome{padding:8px 0 18px}.welcome h1{margin:0 0 7px;font-size:clamp(25px,4vw,36px)}.welcome p{margin:0;color:#e5ecff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 8px 25px #1e3a8a0b}
+.stat{font-size:29px;font-weight:900;color:var(--blue);margin:5px 0}.muted{color:var(--muted);font-size:13px}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}.section{margin:20px 0 10px}
+button,input{font:inherit}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;cursor:pointer}.primary{background:var(--blue);color:#fff}.soft{background:#edf2ff;color:var(--blue)}.danger{background:#fff0f1;color:var(--red)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tab{background:#e8edfa;color:#405071;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}.tab.active{background:#fff;color:var(--blue);box-shadow:0 3px 12px #18356f14}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.subject{border:1px solid var(--line);background:white;border-radius:14px;padding:14px;text-align:left;cursor:pointer}.subject.selected,.subject:hover{border-color:var(--blue);background:#f2f5ff}.emoji{font-size:25px;display:block;margin-bottom:7px}.subject small{display:block;color:var(--muted);margin-top:4px}
+.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.progress{height:8px;background:#e9eefb;border-radius:20px;overflow:hidden;margin:13px 0}.progress span{display:block;height:100%;background:var(--blue);width:0}
+.answer{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px;margin:8px 0;cursor:pointer}.answer:disabled{cursor:default}.answer.correct{background:#eaf8f0;border-color:var(--green)}.answer.wrong{background:#fff0f1;border-color:var(--red)}
+input{width:100%;padding:12px;border:1px solid #dce3f1;border-radius:10px;margin:7px 0 13px}label{font-size:13px;font-weight:700}
+.table{width:100%;border-collapse:collapse;font-size:14px}.table td,.table th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#edf2ff;color:var(--blue);font-weight:700}
+.notice{padding:12px;border-radius:11px;background:#fff7df;color:#775b13;font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:560px){.card,.panel{padding:15px}.table{font-size:12px}.table td,.table th{padding:9px 5px}}
+</style></head>
+<body>
+<header><div class="wrap">
+ <div class="bar"><div class="logo">📘 BILIMDON</div><div class="tag">Bilim sari qadam</div></div>
+ <div class="welcome"><h1>Bilimdon platformasiga xush kelibsiz!</h1><p>O‘rganing, sinang va natijangizni kuzating.</p></div>
+</div></header>
+<main>
+ <div class="tabs">
+  <button class="tab active" data-page="student">🎓 O‘quvchi</button>
+  <button class="tab" data-page="teacher">👩‍🏫 O‘qituvchi</button>
+  <button class="tab" data-page="admin">⚙️ Admin</button>
+ </div>
+ <section id="student">
+  <div class="grid">
+   <div class="card"><div class="muted">Mavjud fanlar</div><div class="stat">5</div><div class="muted">Namunaviy fanlar</div></div>
+   <div class="card"><div class="muted">Ishlangan testlar</div><div class="stat" id="attemptCount">0</div><div class="muted">Ushbu brauzerda</div></div>
+   <div class="card"><div class="muted">To‘g‘ri javoblar</div><div class="stat" id="correctCount">0</div><div class="muted">Jami natija</div></div>
+  </div>
+  <div class="section"><h2>Fan tanlang</h2><p class="muted">Har bir fandan 5 ta namunaviy savol.</p></div>
+  <div class="subjects" id="subjects"></div>
+  <div id="quiz" class="panel hidden" style="margin-top:16px">
+   <div class="row"><b id="quizSubject"></b><span class="muted" id="counter"></span></div><div class="progress"><span id="progress"></span></div>
+   <h3 id="question" style="margin:18px 0"></h3><div id="answers"></div><p id="feedback" aria-live="polite"></p>
+   <div class="row"><button id="next" class="btn primary hidden">Keyingi savol →</button><button id="closeQuiz" class="btn soft">Yopish</button></div>
+  </div>
+  <div id="result" class="panel hidden" style="margin-top:16px"><h2>Natijangiz</h2><div class="stat" id="score"></div><p id="resultMessage" class="muted"></p><button id="retry" class="btn primary">Qayta ishlash</button></div>
+ </section>
+ <section id="teacher" class="hidden">
+  <div class="panel"><h2>O‘qituvchi kabineti</h2><p class="muted">Bu bo‘lim hozircha namoyish maketi. Haqiqiy hisoblar va sinflar server orqali ulanadi.</p>
+   <div class="grid">
+    <div class="card"><div class="muted">Test yaratish</div><h3>Yangi topshiriq</h3><p class="muted">Fan va savollarni tanlash imkoniyati rejalashtirilgan.</p><span class="pill">Keyingi bosqich</span></div>
+    <div class="card"><div class="muted">O‘quvchilar</div><h3>Guruhlar boshqaruvi</h3><p class="muted">Sinf yoki guruh natijalarini ko‘rish rejalashtirilgan.</p><span class="pill">Keyingi bosqich</span></div>
+    <div class="card"><div class="muted">Hisobot</div><h3>Natijalar tahlili</h3><p class="muted">O‘quvchilarning o‘sishini kuzatish rejalashtirilgan.</p><span class="pill">Keyingi bosqich</span></div>
+   </div>
+  </div>
+ </section>
+ <section id="admin" class="hidden">
+  <div class="panel"><h2>Administrator paneli</h2><p class="muted">Namoyish ko‘rinishi. Hozircha haqiqiy admin autentifikatsiyasi mavjud emas.</p>
+   <div class="grid">
+    <div class="card"><div class="muted">Fanlar katalogi</div><div class="stat">5</div><p class="muted">Namunaviy fanlar</p></div>
+    <div class="card"><div class="muted">Savollar bazasi</div><div class="stat">25</div><p class="muted">Namunaviy savollar</p></div>
+    <div class="card"><div class="muted">Test urinishlari</div><div class="stat" id="adminAttempts">0</div><p class="muted">Ushbu brauzerda qayd etilgan</p></div>
+   </div>
+   <div class="section"><h3>Oxirgi test natijalari</h3><div style="overflow:auto"><table class="table"><thead><tr><th>Fan</th><th>To‘g‘ri javob</th><th>Foiz</th></tr></thead><tbody id="history"><tr><td colspan="3" class="muted">Hali natija yo‘q</td></tr></tbody></table></div></div>
+  </div>
+ </section>
+ <div class="notice" style="margin-top:18px">Muhim: bu hozircha brauzerda ishlaydigan prototip. Login, bulutli ma’lumotlar bazasi, xavfsiz admin kirishi va haqiqiy ko‘p foydalanuvchili tizim hali ulanmagan. Haqiqiy sotuvdan oldin bularni ishlab chiqish va sinash kerak.</div>
+</main><footer>© 2026 BILIMDON · Prototip versiyasi</footer>
+<script>
+const data={
+"Matematika":{e:"➗",q:[["12 × 8 nechaga teng?",["86","96","98","108"],1],["144 ning kvadrat ildizi?",["10","11","12","14"],2],["3/4 necha foiz?",["25%","50%","75%","80%"],2],["x + 7 = 19. x = ?",["10","11","12","13"],2],["8 sm × 5 sm to‘g‘ri to‘rtburchak yuzi?",["13 sm²","26 sm²","40 sm²","80 sm²"],2]]},
+"Biologiya":{e:"🧬",q:[["Fotosintez qaysi organoidda kechadi?",["Yadro","Xloroplast","Vakuola","Ribosoma"],1],["Inson nafas olishda qaysi gazni qabul qiladi?",["Azot","Karbonat angidrid","Kislorod","Vodorod"],2],["Qonning suyuq qismi nima?",["Plazma","Trombotsit","Eritrotsit","Leykotsit"],0],["Baliqlar qaysi organ bilan nafas oladi?",["O‘pka","Teri","Jabra","Traxeya"],2],["Ildizning vazifalaridan biri?",["Urug‘ hosil qilish","Suv va mineral moddalarni shimish","Changlatish","Meva pishirish"],1]]},
+"Tarix":{e:"🏛️",q:[["O‘zbekiston mustaqilligi qachon e’lon qilingan?",["1990-yil 20-iyun","1991-yil 31-avgust","1992-yil 8-dekabr","1991-yil 1-sentabr"],1],["Amir Temur qaysi yilda tug‘ilgan?",["1336-yil","1395-yil","1405-yil","1301-yil"],0],["Qadimgi Misr yozuvi nima deb ataladi?",["Mixxat","Iyeroglif","Lotin","Kirill"],1],["Buyuk ipak yo‘li nimaga xizmat qilgan?",["Faqat urush","Savdo va madaniy aloqalar","Faqat dehqonchilik","Dengiz sayohati"],1],["Buxorodagi mashhur minora?",["Kalta Minor","Minorai Kalon","Islomxo‘ja","Vobkent"],1]]},
+"Ingliz tili":{e:"🔤",q:[["Apple so‘zining tarjimasi?",["Nok","Olma","Uzum","Shaftoli"],1],["I am qisqartmasi?",["I'm","I's","Amn't","Ims"],0],["Went fe’lining boshlang‘ich shakli?",["Want","Going","Go","Gone"],2],["Beautiful ma’nosi?",["Chiroyli","Tez","Qiyin","Katta"],0],["They ___ students.",["is","am","are","be"],2]]},
+"Ona tili":{e:"📝",q:[["O‘zbek tilida nechta unli harf bor?",["5 ta","6 ta","7 ta","8 ta"],1],["Ot nimani bildiradi?",["Harakat","Belgi","Shaxs, narsa va joy nomi","Miqdor"],2],["Chiroyli qaysi so‘z turkumi?",["Ot","Sifat","Fe’l","Ravish"],1],["Gapning bosh bo‘laklaridan biri?",["Ega","Hol","To‘ldiruvchi","Aniqlovchi"],0],["Sinonim so‘zlar qaysi?",["Katta-kichik","Go‘zal-chiroyli","Oq-qora","Issiq-sovuq"],1]]}
+};
+let chosen="",list=[],pos=0,score=0,locked=false,history=[];
+const el=id=>document.getElementById(id);
+function renderSubjects(){el("subjects").innerHTML="";Object.entries(data).forEach(([name,d])=>{let b=document.createElement("button");b.className="subject";b.innerHTML=`<span class="emoji">${d.e}</span><b>${name}</b><small>5 ta savol</small>`;b.onclick=()=>{chosen=name;start()};el("subjects").appendChild(b)})}
+function showPage(p){["student","teacher","admin"].forEach(x=>el(x).classList.toggle("hidden",x!==p));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===p))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function start(){list=data[chosen].q;pos=0;score=0;el("result").classList.add("hidden");el("quiz").classList.remove("hidden");draw()}
+function draw(){locked=false;let q=list[pos];el("quizSubject").textContent=chosen;el("counter").textContent=`${pos+1} / ${list.length}`;el("progress").style.width=`${pos/list.length*100}%`;el("question").textContent=q[0];el("feedback").textContent="";el("next").classList.add("hidden");el("answers").innerHTML="";q[1].forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>answer(i,b);el("answers").appendChild(b)})}
+function answer(i,button){if(locked)return;locked=true;let correct=list[pos][2];[...el("answers").children].forEach((b,n)=>{b.disabled=true;if(n===correct)b.classList.add("correct")});if(i===correct){score++;el("feedback").textContent="To‘g‘ri! Barakalla.";el("feedback").style.color="var(--green)"}else{button.classList.add("wrong");el("feedback").textContent="Bu safar xato. To‘g‘ri javob yashil rangda.";el("feedback").style.color="var(--red)"}el("progress").style.width=`${(pos+1)/list.length*100}%`;el("next").textContent=pos===list.length-1?"Natijani ko‘rish":"Keyingi savol";el("next").classList.remove("hidden")}
+function finish(){let pct=Math.round(score/list.length*100);history.unshift({name:chosen,score,total:list.length,pct});el("quiz").classList.add("hidden");el("result").classList.remove("hidden");el("score").textContent=`${score} / ${list.length} (${pct}%)`;el("resultMessage").textContent=pct>=80?"Ajoyib natija!":pct>=50?"Yaxshi harakat, davom eting!":"Mashq qilishda davom eting.";updateStats()}
+function updateStats(){let attempts=history.length,correct=history.reduce((a,x)=>a+x.score,0);el("attemptCount").textContent=attempts;el("correctCount").textContent=correct;el("adminAttempts").textContent=attempts;el("history").innerHTML=history.length?history.map(x=>`<tr><td>${x.name}</td><td>${x.score}/${x.total}</td><td>${x.pct}%</td></tr>`).join(""):'<tr><td colspan="3" class="muted">Hali natija yo‘q</td></tr>'}
+el("next").onclick=()=>{pos++;if(pos<list.length)draw();else finish()};el("closeQuiz").onclick=()=>el("quiz").classList.add("hidden");el("retry").onclick=start;renderSubjects();
+</script></body></html>
