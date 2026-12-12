@@ -1,93 +1,829 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#2457d6">
-<title>Bilimdon — ta'lim platformasi</title>
-<style>
-:root{--blue:#2457d6;--navy:#173b9b;--bg:#f3f6ff;--ink:#17233d;--muted:#66738d;--line:#e3e9f5;--green:#168653;--red:#c53d4b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(120deg,#173b9b,#3978f6);color:#fff;padding:20px 18px 26px}
-.wrap{max-width:1050px;margin:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:24px;font-weight:900}.tag{font-size:13px;opacity:.9}
-main{max-width:1050px;margin:22px auto;padding:0 16px}.welcome{padding:8px 0 18px}.welcome h1{margin:0 0 7px;font-size:clamp(25px,4vw,36px)}.welcome p{margin:0;color:#e5ecff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 8px 25px #1e3a8a0b}
-.stat{font-size:29px;font-weight:900;color:var(--blue);margin:5px 0}.muted{color:var(--muted);font-size:13px}
-h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0 0 8px}.section{margin:20px 0 10px}
-button,input{font:inherit}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;cursor:pointer}.primary{background:var(--blue);color:#fff}.soft{background:#edf2ff;color:var(--blue)}.danger{background:#fff0f1;color:var(--red)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tab{background:#e8edfa;color:#405071;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}.tab.active{background:#fff;color:var(--blue);box-shadow:0 3px 12px #18356f14}
-.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.subject{border:1px solid var(--line);background:white;border-radius:14px;padding:14px;text-align:left;cursor:pointer}.subject.selected,.subject:hover{border-color:var(--blue);background:#f2f5ff}.emoji{font-size:25px;display:block;margin-bottom:7px}.subject small{display:block;color:var(--muted);margin-top:4px}
-.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.progress{height:8px;background:#e9eefb;border-radius:20px;overflow:hidden;margin:13px 0}.progress span{display:block;height:100%;background:var(--blue);width:0}
-.answer{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:13px;margin:8px 0;cursor:pointer}.answer:disabled{cursor:default}.answer.correct{background:#eaf8f0;border-color:var(--green)}.answer.wrong{background:#fff0f1;border-color:var(--red)}
-input{width:100%;padding:12px;border:1px solid #dce3f1;border-radius:10px;margin:7px 0 13px}label{font-size:13px;font-weight:700}
-.table{width:100%;border-collapse:collapse;font-size:14px}.table td,.table th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#edf2ff;color:var(--blue);font-weight:700}
-.notice{padding:12px;border-radius:11px;background:#fff7df;color:#775b13;font-size:13px;line-height:1.5}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
-@media(max-width:560px){.card,.panel{padding:15px}.table{font-size:12px}.table td,.table th{padding:9px 5px}}
-</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Bilimdon — ta'lim platformasi</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #092d4d;
+      --accent: #0d9488;
+      --accent-soft: #e6f7f5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --warn-bg: #fef9c3;
+      --warn-border: #fde047;
+      --warn-text: #713f12;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 14px 30px rgba(15, 76, 129, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 58%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 22px 18px 26px;
+      box-shadow: 0 6px 20px rgba(9, 45, 77, 0.22);
+    }
+
+    .wrap {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4.5vw, 32px);
+      line-height: 1.2;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 20px auto 32px;
+      padding: 0 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: #0f766e;
+    }
+
+    .btn.ghost {
+      background: #f8fafc;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stat {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 4px 0 2px;
+    }
+
+    .stat-sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 0 0 6px;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 0 0 12px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin: 0 0 14px;
+      font-size: 14px;
+    }
+
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .subject {
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .subject:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cbd5e1;
+    }
+
+    .subject.selected {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, var(--accent-soft) 100%);
+    }
+
+    .icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .subject-name {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .subject-count {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .answer {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .answer:hover:not(:disabled) {
+      background: #eef2ff;
+      border-color: #93c5fd;
+    }
+
+    .answer.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .answer.bad {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
+      background: #ffffff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: left;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .note {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
 <body>
-<header><div class="wrap">
- <div class="bar"><div class="logo">📘 BILIMDON</div><div class="tag">Bilim sari qadam</div></div>
- <div class="welcome"><h1>Bilimdon platformasiga xush kelibsiz!</h1><p>O‘rganing, sinang va natijangizni kuzating.</p></div>
-</div></header>
-<main>
- <div class="tabs">
-  <button class="tab active" data-page="student">🎓 O‘quvchi</button>
-  <button class="tab" data-page="teacher">👩‍🏫 O‘qituvchi</button>
-  <button class="tab" data-page="admin">⚙️ Admin</button>
- </div>
- <section id="student">
-  <div class="grid">
-   <div class="card"><div class="muted">Mavjud fanlar</div><div class="stat">5</div><div class="muted">Namunaviy fanlar</div></div>
-   <div class="card"><div class="muted">Ishlangan testlar</div><div class="stat" id="attemptCount">0</div><div class="muted">Ushbu brauzerda</div></div>
-   <div class="card"><div class="muted">To‘g‘ri javoblar</div><div class="stat" id="correctCount">0</div><div class="muted">Jami natija</div></div>
-  </div>
-  <div class="section"><h2>Fan tanlang</h2><p class="muted">Har bir fandan 5 ta namunaviy savol.</p></div>
-  <div class="subjects" id="subjects"></div>
-  <div id="quiz" class="panel hidden" style="margin-top:16px">
-   <div class="row"><b id="quizSubject"></b><span class="muted" id="counter"></span></div><div class="progress"><span id="progress"></span></div>
-   <h3 id="question" style="margin:18px 0"></h3><div id="answers"></div><p id="feedback" aria-live="polite"></p>
-   <div class="row"><button id="next" class="btn primary hidden">Keyingi savol →</button><button id="closeQuiz" class="btn soft">Yopish</button></div>
-  </div>
-  <div id="result" class="panel hidden" style="margin-top:16px"><h2>Natijangiz</h2><div class="stat" id="score"></div><p id="resultMessage" class="muted"></p><button id="retry" class="btn primary">Qayta ishlash</button></div>
- </section>
- <section id="teacher" class="hidden">
-  <div class="panel"><h2>O‘qituvchi kabineti</h2><p class="muted">Bu bo‘lim hozircha namoyish maketi. Haqiqiy hisoblar va sinflar server orqali ulanadi.</p>
-   <div class="grid">
-    <div class="card"><div class="muted">Test yaratish</div><h3>Yangi topshiriq</h3><p class="muted">Fan va savollarni tanlash imkoniyati rejalashtirilgan.</p><span class="pill">Keyingi bosqich</span></div>
-    <div class="card"><div class="muted">O‘quvchilar</div><h3>Guruhlar boshqaruvi</h3><p class="muted">Sinf yoki guruh natijalarini ko‘rish rejalashtirilgan.</p><span class="pill">Keyingi bosqich</span></div>
-    <div class="card"><div class="muted">Hisobot</div><h3>Natijalar tahlili</h3><p class="muted">O‘quvchilarning o‘sishini kuzatish rejalashtirilgan.</p><span class="pill">Keyingi bosqich</span></div>
-   </div>
-  </div>
- </section>
- <section id="admin" class="hidden">
-  <div class="panel"><h2>Administrator paneli</h2><p class="muted">Namoyish ko‘rinishi. Hozircha haqiqiy admin autentifikatsiyasi mavjud emas.</p>
-   <div class="grid">
-    <div class="card"><div class="muted">Fanlar katalogi</div><div class="stat">5</div><p class="muted">Namunaviy fanlar</p></div>
-    <div class="card"><div class="muted">Savollar bazasi</div><div class="stat">25</div><p class="muted">Namunaviy savollar</p></div>
-    <div class="card"><div class="muted">Test urinishlari</div><div class="stat" id="adminAttempts">0</div><p class="muted">Ushbu brauzerda qayd etilgan</p></div>
-   </div>
-   <div class="section"><h3>Oxirgi test natijalari</h3><div style="overflow:auto"><table class="table"><thead><tr><th>Fan</th><th>To‘g‘ri javob</th><th>Foiz</th></tr></thead><tbody id="history"><tr><td colspan="3" class="muted">Hali natija yo‘q</td></tr></tbody></table></div></div>
-  </div>
- </section>
- <div class="notice" style="margin-top:18px">Muhim: bu hozircha brauzerda ishlaydigan prototip. Login, bulutli ma’lumotlar bazasi, xavfsiz admin kirishi va haqiqiy ko‘p foydalanuvchili tizim hali ulanmagan. Haqiqiy sotuvdan oldin bularni ishlab chiqish va sinash kerak.</div>
-</main><footer>© 2026 BILIMDON · Prototip versiyasi</footer>
-<script>
-const data={
-"Matematika":{e:"➗",q:[["12 × 8 nechaga teng?",["86","96","98","108"],1],["144 ning kvadrat ildizi?",["10","11","12","14"],2],["3/4 necha foiz?",["25%","50%","75%","80%"],2],["x + 7 = 19. x = ?",["10","11","12","13"],2],["8 sm × 5 sm to‘g‘ri to‘rtburchak yuzi?",["13 sm²","26 sm²","40 sm²","80 sm²"],2]]},
-"Biologiya":{e:"🧬",q:[["Fotosintez qaysi organoidda kechadi?",["Yadro","Xloroplast","Vakuola","Ribosoma"],1],["Inson nafas olishda qaysi gazni qabul qiladi?",["Azot","Karbonat angidrid","Kislorod","Vodorod"],2],["Qonning suyuq qismi nima?",["Plazma","Trombotsit","Eritrotsit","Leykotsit"],0],["Baliqlar qaysi organ bilan nafas oladi?",["O‘pka","Teri","Jabra","Traxeya"],2],["Ildizning vazifalaridan biri?",["Urug‘ hosil qilish","Suv va mineral moddalarni shimish","Changlatish","Meva pishirish"],1]]},
-"Tarix":{e:"🏛️",q:[["O‘zbekiston mustaqilligi qachon e’lon qilingan?",["1990-yil 20-iyun","1991-yil 31-avgust","1992-yil 8-dekabr","1991-yil 1-sentabr"],1],["Amir Temur qaysi yilda tug‘ilgan?",["1336-yil","1395-yil","1405-yil","1301-yil"],0],["Qadimgi Misr yozuvi nima deb ataladi?",["Mixxat","Iyeroglif","Lotin","Kirill"],1],["Buyuk ipak yo‘li nimaga xizmat qilgan?",["Faqat urush","Savdo va madaniy aloqalar","Faqat dehqonchilik","Dengiz sayohati"],1],["Buxorodagi mashhur minora?",["Kalta Minor","Minorai Kalon","Islomxo‘ja","Vobkent"],1]]},
-"Ingliz tili":{e:"🔤",q:[["Apple so‘zining tarjimasi?",["Nok","Olma","Uzum","Shaftoli"],1],["I am qisqartmasi?",["I'm","I's","Amn't","Ims"],0],["Went fe’lining boshlang‘ich shakli?",["Want","Going","Go","Gone"],2],["Beautiful ma’nosi?",["Chiroyli","Tez","Qiyin","Katta"],0],["They ___ students.",["is","am","are","be"],2]]},
-"Ona tili":{e:"📝",q:[["O‘zbek tilida nechta unli harf bor?",["5 ta","6 ta","7 ta","8 ta"],1],["Ot nimani bildiradi?",["Harakat","Belgi","Shaxs, narsa va joy nomi","Miqdor"],2],["Chiroyli qaysi so‘z turkumi?",["Ot","Sifat","Fe’l","Ravish"],1],["Gapning bosh bo‘laklaridan biri?",["Ega","Hol","To‘ldiruvchi","Aniqlovchi"],0],["Sinonim so‘zlar qaysi?",["Katta-kichik","Go‘zal-chiroyli","Oq-qora","Issiq-sovuq"],1]]}
-};
-let chosen="",list=[],pos=0,score=0,locked=false,history=[];
-const el=id=>document.getElementById(id);
-function renderSubjects(){el("subjects").innerHTML="";Object.entries(data).forEach(([name,d])=>{let b=document.createElement("button");b.className="subject";b.innerHTML=`<span class="emoji">${d.e}</span><b>${name}</b><small>5 ta savol</small>`;b.onclick=()=>{chosen=name;start()};el("subjects").appendChild(b)})}
-function showPage(p){["student","teacher","admin"].forEach(x=>el(x).classList.toggle("hidden",x!==p));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.page===p))}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function start(){list=data[chosen].q;pos=0;score=0;el("result").classList.add("hidden");el("quiz").classList.remove("hidden");draw()}
-function draw(){locked=false;let q=list[pos];el("quizSubject").textContent=chosen;el("counter").textContent=`${pos+1} / ${list.length}`;el("progress").style.width=`${pos/list.length*100}%`;el("question").textContent=q[0];el("feedback").textContent="";el("next").classList.add("hidden");el("answers").innerHTML="";q[1].forEach((v,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>answer(i,b);el("answers").appendChild(b)})}
-function answer(i,button){if(locked)return;locked=true;let correct=list[pos][2];[...el("answers").children].forEach((b,n)=>{b.disabled=true;if(n===correct)b.classList.add("correct")});if(i===correct){score++;el("feedback").textContent="To‘g‘ri! Barakalla.";el("feedback").style.color="var(--green)"}else{button.classList.add("wrong");el("feedback").textContent="Bu safar xato. To‘g‘ri javob yashil rangda.";el("feedback").style.color="var(--red)"}el("progress").style.width=`${(pos+1)/list.length*100}%`;el("next").textContent=pos===list.length-1?"Natijani ko‘rish":"Keyingi savol";el("next").classList.remove("hidden")}
-function finish(){let pct=Math.round(score/list.length*100);history.unshift({name:chosen,score,total:list.length,pct});el("quiz").classList.add("hidden");el("result").classList.remove("hidden");el("score").textContent=`${score} / ${list.length} (${pct}%)`;el("resultMessage").textContent=pct>=80?"Ajoyib natija!":pct>=50?"Yaxshi harakat, davom eting!":"Mashq qilishda davom eting.";updateStats()}
-function updateStats(){let attempts=history.length,correct=history.reduce((a,x)=>a+x.score,0);el("attemptCount").textContent=attempts;el("correctCount").textContent=correct;el("adminAttempts").textContent=attempts;el("history").innerHTML=history.length?history.map(x=>`<tr><td>${x.name}</td><td>${x.score}/${x.total}</td><td>${x.pct}%</td></tr>`).join(""):'<tr><td colspan="3" class="muted">Hali natija yo‘q</td></tr>'}
-el("next").onclick=()=>{pos++;if(pos<list.length)draw();else finish()};el("closeQuiz").onclick=()=>el("quiz").classList.add("hidden");el("retry").onclick=start;renderSubjects();
-</script></body></html>
+  <header>
+    <div class="wrap">
+      <div class="bar">
+        <div class="brand">BILIMDON</div>
+        <div class="tagline">Mantiqiy va umumiy bilimlar platformasi</div>
+      </div>
+      <h1>Bilimdon platformasiga xush kelibsiz!</h1>
+      <p>O'rganing, mantiqiy fikrlang, test sinang va natijangizni kuzating.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="btn active" data-tab="student">🎓 O'quvchi</button>
+      <button class="btn" data-tab="teacher">👩‍🏫 O'qituvchi</button>
+      <button class="btn" data-tab="admin">⚙️ Admin</button>
+    </div>
+
+    <section id="tab-student">
+      <div class="grid">
+        <div class="card">
+          <div class="stat-label">Mavjud fanlar</div>
+          <div class="stat" id="stat-subjects">6</div>
+          <div class="stat-sub">Har birida 15 ta savol</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Ishlangan testlar</div>
+          <div class="stat" id="stat-done">0</div>
+          <div class="stat-sub">Ushbu brauzerda</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">To'g'ri javoblar</div>
+          <div class="stat" id="stat-correct">0</div>
+          <div class="stat-sub">Jami natija</div>
+        </div>
+      </div>
+
+      <h2>Fan tanlang</h2>
+      <p class="section-desc">Mantiqiy va umumiy bilim savollari jamlangan bo'limlardan birini tanlang.</p>
+      <div class="subjects" id="subjects"></div>
+
+      <div class="card hidden" id="quiz-box">
+        <div class="quiz-top">
+          <strong id="quiz-title">Test</strong>
+          <button class="btn ghost" id="quiz-back">← Fanlarga qaytish</button>
+        </div>
+        <div class="badge" id="q-type">Savol</div>
+        <p class="q-text" id="q-text"></p>
+        <div id="q-options"></div>
+        <div class="feedback" id="q-feedback"></div>
+        <div class="row" style="margin-top: 14px;">
+          <button class="btn primary hidden" id="q-next">Keyingi savol →</button>
+          <button class="btn ghost hidden" id="q-restart">Qayta boshlash</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-teacher" class="hidden">
+      <div class="card">
+        <h3>Yangi savol qo'shish</h3>
+        <div class="field">
+          <label for="t-subject">Fan</label>
+          <select id="t-subject"></select>
+        </div>
+        <div class="field">
+          <label for="t-q">Savol matni</label>
+          <input id="t-q" placeholder="Masalan: 12 ning kvadrat ildizi nechiga teng?">
+        </div>
+        <div class="field">
+          <label for="t-a">A variant</label>
+          <input id="t-a" placeholder="A variant">
+        </div>
+        <div class="field">
+          <label for="t-b">B variant</label>
+          <input id="t-b" placeholder="B variant">
+        </div>
+        <div class="field">
+          <label for="t-c">C variant</label>
+          <input id="t-c" placeholder="C variant">
+        </div>
+        <div class="field">
+          <label for="t-ok">To'g'ri javob</label>
+          <select id="t-ok">
+            <option value="0">A</option>
+            <option value="1">B</option>
+            <option value="2">C</option>
+          </select>
+        </div>
+        <button class="btn primary" id="t-add">Savolni saqlash</button>
+        <div class="feedback" id="t-msg"></div>
+      </div>
+    </section>
+
+    <section id="tab-admin" class="hidden">
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>Platforma boshqaruvi</h3>
+        <p class="section-desc">Fanlar bo'yicha savollar sonini ko'ring yoki mahalliy natijalarni tozalang.</p>
+        <button class="btn ghost" id="a-reset">Brauzerdagi natijalarni tozalash</button>
+        <div class="feedback" id="a-msg"></div>
+      </div>
+      <div class="card">
+        <h3>Fanlar holati</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fan</th>
+                <th>Savollar soni</th>
+              </tr>
+            </thead>
+            <tbody id="a-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="note">
+      <strong>Eslatma:</strong> Bu hozircha brauzerda ishlaydigan prototip. Yangi qo'shilgan savollar va test natijalari ushbu qurilma brauzerida saqlanadi.
+    </div>
+  </main>
+
+  <script>
+    const SUBJECTS = [
+      { id: "math", name: "Matematika", icon: "➗" },
+      { id: "bio", name: "Biologiya", icon: "🧬" },
+      { id: "hist", name: "Tarix", icon: "🏛️" },
+      { id: "eng", name: "Ingliz tili", icon: "🔤" },
+      { id: "uz", name: "Ona tili", icon: "📝" },
+      { id: "chem", name: "Kimyo", icon: "🧪" }
+    ];
+
+    function makeQ(type, q, o, a) {
+      return { type, q, o, a };
+    }
+
+    const INITIAL_Q = {
+      math: [
+        makeQ("Mantiqiy", "Ketma-ketlikni davom ettiring: 2, 6, 12, 20, 30, ?", ["40", "42", "36"], 1),
+        makeQ("Umumiy", "15 ning 20% i nechiga teng?", ["3", "4.5", "5"], 0),
+        makeQ("Mantiqiy", "Agar 5 ta mushuk 5 ta sichqonni 5 daqiqada tutsa, 10 ta mushuk 10 ta sichqonni necha daqiqada tutadi?", ["10 daqiqa", "5 daqiqa", "2 daqiqa"], 1),
+        makeQ("Umumiy", "Kvadratning tomoni 7 sm bo'lsa, uning yuzi necha kv.sm?", ["28 kv.sm", "49 kv.sm", "14 kv.sm"], 1),
+        makeQ("Mantiqiy", "Qaysi son barcha natural sonlarga bo'linadi?", ["0", "1", "2"], 1),
+        makeQ("Umumiy", "3/4 kasr o'nli kasr ko'rinishida qanday yoziladi?", ["0.34", "0.75", "1.25"], 1),
+        makeQ("Mantiqiy", "Soat 15:00 da soat va minut millari orasidagi burchak necha gradus?", ["60°", "90°", "120°"], 1),
+        makeQ("Umumiy", "Eng kichik tub son qaysi?", ["1", "2", "3"], 1),
+        makeQ("Mantiqiy", "Qutida 4 ta oq va 6 ta qora shar bor. Kamida nechta shar olishda bitta oq shar chiqishi kafolatlanadi?", ["5 ta", "7 ta", "10 ta"], 1),
+        makeQ("Umumiy", "x + 18 = 43 tenglamada x nimaga teng?", ["25", "61", "23"], 0),
+        makeQ("Mantiqiy", "Bir yilda necha oy 28 kundan iborat?", ["Faqat 1 ta", "Barcha 12 ta oy", "2 ta"], 1),
+        makeQ("Umumiy", "Uchburchakning ichki burchaklari yig'indisi nechaga teng?", ["90°", "180°", "360°"], 1),
+        makeQ("Mantiqiy", "Agar bugun chorshanba bo'lsa, 100 kundan keyin haftaning qaysi kuni bo'ladi?", ["Juma", "Shanba", "Yakshanba"], 0),
+        makeQ("Umumiy", "1 kilogrammda necha gramm bor?", ["100 g", "1000 g", "10000 g"], 1),
+        makeQ("Mantiqiy", "Qaysi son o'zining kvadratiga teng?", ["0 va 1", "1 va 2", "0 va 2"], 0)
+      ],
+      bio: [
+        makeQ("Umumiy", "O'simliklarda fotosintez jarayoni asosan qayerda kechadi?", ["Ildizda", "Barg xloroplastlarida", "Poya po'stlog'ida"], 1),
+        makeQ("Mantiqiy", "Qaysi organizm o'simlik ham, hayvon ham emas, balki alohida shohlikka kiradi?", ["Zamburug'", "Kaktus", "Qaldirg'och"], 0),
+        makeQ("Umumiy", "Inson yuragi necha kameradan iborat?", ["2 ta", "3 ta", "4 ta"], 2),
+        makeQ("Mantiqiy", "Agar zanjirda: o't -> quyon -> tulki bo'lsa, quyonlar keskin kamaysa avval nima o'zgaradi?", ["Tulki oziqasi kamayadi", "O'tlar qurib qoladi", "Tulki ko'payadi"], 0),
+        makeQ("Umumiy", "DNK molekulasi asosan hujayraning qaysi qismida joylashgan?", ["Yadroda", "Ribosomada", "Hujayra qobig'ida"], 0),
+        makeQ("Mantiqiy", "Qaysi hayvon sutemizuvchi emas?", ["Ko'rshapalak", "Delfin", "Timsah"], 2),
+        makeQ("Umumiy", "O'simliklarning suv va mineral moddalarni so'ruvchi organi qaysi?", ["Ildiz", "Gul", "Meva"], 0),
+        makeQ("Mantiqiy", "Nima uchun kaktus barglari tikanga aylangan?", ["Suv bug'lanishini kamaytirish uchun", "Quyosh nurini to'sish uchun", "Tuproqni yumshatish uchun"], 0),
+        makeQ("Umumiy", "Inson tanasidagi eng katta ichki a'zo qaysi?", ["Jigar", "Buyrak", "O'pka"], 0),
+        makeQ("Mantiqiy", "Fotosintez uchun quyidagilardan qaysi biri zarur emas?", ["Karbonat angidrid", "Quyosh nuri", "Osh tuzi"], 2),
+        makeQ("Umumiy", "Qon guruhlarini aniqlashda qaysi oqsillar muhim?", ["A va B antigenlar", "Kalsiy ionlari", "Kraxmal zarralari"], 0),
+        makeQ("Mantiqiy", "Qaysi juftlikda ikkalasi ham umurtqasiz jonivor?", ["Chumoli va o'rgimchak", "Qurbaqa va kapalak", "Baliq va chuvalchang"], 0),
+        makeQ("Umumiy", "O'simliklarga yashil rang beruvchi pigment qaysi?", ["Xlorofill", "Melanin", "Gemoglobin"], 0),
+        makeQ("Mantiqiy", "Kunduzi uxlab, kechasi faol bo'ladigan hayvon qaysi?", ["Boyqush", "Sigir", "Tovuq"], 0),
+        makeQ("Umumiy", "Inson nafas olganda qaysi gazni ko'proq yutadi?", ["Kislorod", "Azot sof holda", "Is gazi"], 0)
+      ],
+      hist: [
+        makeQ("Umumiy", "Samarqand shahri qaysi buyuk davlat poytaxti bo'lgan?", ["Amir Temur davlati", "Qadimgi Rim", "Karfagen"], 0),
+        makeQ("Mantiqiy", "Agar biror voqea miloddan avvalgi 150-yilda sodir bo'lgan bo'lsa, u nechanchi asrga kiradi?", ["I asr", "II asr", "III asr"], 1),
+        makeQ("Umumiy", "Buyuk Ipak yo'li nimani bog'lagan?", ["Sharq va G'arb o'rtasidagi savdo-madaniy aloqalarni", "Faqat ikkita orolni", "Shimoliy va Janubiy qutbni"], 0),
+        makeQ("Mantiqiy", "Tarixiy manba va afsonaning asosiy farqi nimada?", ["Manba dalil va hujjatlarga tayanadi", "Afsona har doim aniq sanaga ega", "Manba faqat she'r shaklida bo'ladi"], 0),
+        makeQ("Umumiy", "Qog'oz ixtirosi qaysi mamlakat bilan bog'liq?", ["Xitoy", "Misr", "Gretsiya"], 0),
+        makeQ("Mantiqiy", "Yozuv paydo bo'lishi tarix davrlarini ajratishda nega muhim?", ["Voqealar yozma manbalarda qayd etila boshlaydi", "Tog'lar paydo bo'lganini ko'rsatadi", "Fasllar almashinuvini belgilaydi"], 0),
+        makeQ("Umumiy", "Al-Xorazmiy qaysi fanlar rivojiga katta hissa qo'shgan?", ["Matematika, astronomiya va geografiya", "Faqat dengizchilik", "Me'morchilik va haykaltaroshlik"], 0),
+        makeQ("Mantiqiy", "Qaysi tushuncha vaqt o'lchovi hisoblanadi?", ["Asr", "Imperiya", "Xronika"], 0),
+        makeQ("Umumiy", "Qadimgi Misrda yozuvning qaysi turi keng qo'llanilgan?", ["Iyeroglif", "Kirillitsa", "Lotin alifbosi"], 0),
+        makeQ("Mantiqiy", "Hunarmandchilikning rivojlanishi savdo-sotiqqa qanday ta'sir qilgan?", ["Bozor va almashinuvni kengaytirgan", "Savdoni butunlay to'xtatgan", "Shaharlar yo'qolishiga olib kelgan"], 0),
+        makeQ("Umumiy", "Abu Ali ibn Sino qaysi sohada jahonga mashhur?", ["Tibbiyot va falsafa", "Kema qurish", "Radiotexnika"], 0),
+        makeQ("Mantiqiy", "Arxeologik qazilmalar asosan nimani o'rganishga yordam beradi?", ["Moddiy madaniyat yodgorliklarini", "Havo haroratini", "Kompyuter dasturlarini"], 0),
+        makeQ("Umumiy", "Olimpiya o'yinlari qadimda qaysi mamlakatda vujudga kelgan?", ["Qadimgi Yunoniston", "Yaponiya", "Kanada"], 0),
+        makeQ("Mantiqiy", "Karvon yo'llari bo'ylab rabot va karvonsaroylar qurilishining sababi nima edi?", ["Savdogarlar xavfsizligi va dam olishi uchun", "Faqat harbiy mashq uchun", "Daryoni to'sish uchun"], 0),
+        makeQ("Umumiy", "Kitob bosish dastgohini Yevropada kim takomillashtirgan?", ["Iogann Gutenberg", "Jeyms Uatt", "Galiley"], 0)
+      ],
+      eng: [
+        makeQ("Umumiy", "Choose the correct plural of 'child':", ["Childs", "Children", "Childes"], 1),
+        makeQ("Mantiqiy", "If 'Book' relates to 'Read', what relates to 'Pen'?", ["Write", "Sleep", "Run"], 0),
+        makeQ("Umumiy", "She ___ to school every morning.", ["go", "goes", "going"], 1),
+        makeQ("Mantiqiy", "Which word is the odd one out?", ["Apple", "Banana", "Carrot"], 2),
+        makeQ("Umumiy", "What is the opposite of 'fast'?", ["Quick", "Slow", "Tall"], 1),
+        makeQ("Mantiqiy", "If today is Monday, what day is two days after tomorrow?", ["Thursday", "Friday", "Wednesday"], 1),
+        makeQ("Umumiy", "Choose the correct article: '___ honest man'.", ["A", "An", "The"], 1),
+        makeQ("Mantiqiy", "Complete the pattern: Big -> Bigger, Small -> ___", ["Smallest", "Smaller", "Small"], 1),
+        makeQ("Umumiy", "They ___ football yesterday.", ["play", "played", "plays"], 1),
+        makeQ("Mantiqiy", "Which word means 'very happy'?", ["Delighted", "Tired", "Angry"], 0),
+        makeQ("Umumiy", "Translate into Uzbek: 'Knowledge is power'.", ["Bilim — kuchdir", "Vaqt — oltin", "Do'stlik — bebaho"], 0),
+        makeQ("Mantiqiy", "If 'Hot' is opposite to 'Cold', what is opposite to 'Empty'?", ["Full", "Open", "Clean"], 0),
+        makeQ("Umumiy", "There ___ many books on the table.", ["is", "are", "was"], 1),
+        makeQ("Mantiqiy", "Which letter comes next: A, C, E, G, ___?", ["H", "I", "J"], 1),
+        makeQ("Umumiy", "What does 'Thank you' mean?", ["Kechirasiz", "Rahmat", "Xayr"], 1)
+      ],
+      uz: [
+        makeQ("Umumiy", "Tovushlarni yozuvda ifodalash uchun ishlatiladigan belgi nima deyiladi?", ["Harf", "Bo'g'in", "Gap"], 0),
+        makeQ("Mantiqiy", "Qaysi so'z ko'chma ma'noda ishlatilgan?", ["Tosh yurak", "Tosh ko'prik", "Tosh devor"], 0),
+        makeQ("Umumiy", "Ot so'z turkumi nimani bildiradi?", ["Predmet va shaxs nomini", "Harakatni", "Belgi-xususiyatni"], 0),
+        makeQ("Mantiqiy", "'Kitob', 'daftar', 'qalam' so'zlarini birlashtiruvchi umumiy tushuncha qaysi?", ["O'quv qurollari", "Mebellar", "Kiyim-kechak"], 0),
+        makeQ("Umumiy", "Ma'nosi bir-biriga yaqin so'zlar nima deyiladi?", ["Sinonimlar", "Antonimlar", "Omonimlar"], 0),
+        makeQ("Mantiqiy", "'Oq' va 'qora' so'zlari qanday munosabatda?", ["Antonimlar", "Sinonimlar", "Paronimlar"], 0),
+        makeQ("Umumiy", "Gap oxirida his-hayajonni ifodalash uchun qaysi tinish belgisi qo'yiladi?", ["Undov belgisi (!)", "Vergul (,)", "Nuqtali vergul (;)"], 0),
+        makeQ("Mantiqiy", "'Til — millat ko'zgusi' maqoli nimani anglatadi?", ["Til xalq madaniyati va tarixini aks ettiradi", "Ko'zguda faqat til ko'rinadi", "Til faqat yozuvdan iborat"], 0),
+        makeQ("Umumiy", "Sifat so'z turkumi qaysi so'roqlarga javob beradi?", ["Qanday? Qanaqa?", "Kim? Nima?", "Nima qildi?"], 0),
+        makeQ("Mantiqiy", "Qaysi qatordagi barcha so'zlar fe'l turkumiga kiradi?", ["Yozdi, o'qiydi, kuldi", "Kitob, yozdi, tez", "Chiroyli, baland, maktab"], 0),
+        makeQ("Umumiy", "Gapning bosh bo'laklari qaysilar?", ["Ega va kesim", "Aniqlovchi va to'ldiruvchi", "Hol va undalma"], 0),
+        makeQ("Mantiqiy", "'Suvdek tiniq' birikmasi qanday ifoda?", ["O'xshatish", "Tenglama", "Atama"], 0),
+        makeQ("Umumiy", "Ma'nosi qarama-qarshi so'zlar nima deyiladi?", ["Antonimlar", "Sinonimlar", "Ibora"], 0),
+        makeQ("Mantiqiy", "'Yuzini yerga qaratmoq' iborasi nimani bildiradi?", ["Uyatga qolmoq", "Yerga qarab yurmoq", "Xursand bo'lmoq"], 0),
+        makeQ("Umumiy", "Alifbo tartibida 'M' harfidan keyin qaysi harf keladi?", ["N", "L", "O"], 0)
+      ],
+      chem: [
+        makeQ("Umumiy", "Suvning kimyoviy formulasi qanday yoziladi?", ["H2O", "CO2", "NaCl"], 0),
+        makeQ("Mantiqiy", "Agar modda faqat bir xil turdagi atomlardan tashkil topgan bo'lsa, u qanday modda?", ["Oddiy modda", "Murakkab modda", "Aralashma"], 0),
+        makeQ("Umumiy", "Osh tuzining asosiy kimyoviy birikmasi qaysi?", ["NaCl", "H2SO4", "CaCO3"], 0),
+        makeQ("Mantiqiy", "Temir mix nam havoda zanglab qolsa, bu qanday hodisa?", ["Kimyoviy hodisa", "Faqat agregat holat o'zgarishi", "Magnitlanish"], 0),
+        makeQ("Umumiy", "Davriy jadvalda kislorodning tartib raqami nechiga teng?", ["8", "6", "16"], 0),
+        makeQ("Mantiqiy", "Muzning erib suvga aylanishi qanday hodisaga misol?", ["Fizik hodisa", "Yonish reaksiyasi", "Yadro parchalanishi"], 0),
+        makeQ("Umumiy", "Moddalarning qattiq, suyuq va gaz holatlari nima deyiladi?", ["Agregat holatlar", "Izotoplar", "Allotropiya"], 0),
+        makeQ("Mantiqiy", "Shakar suvda eriganda uning shirin ta'mi saqlanib qolishi nimani ko'rsatadi?", ["Kimyoviy tarkibi o'zgarmaganini", "Yangi modda hosil bo'lganini", "Shakar yo'qolganini"], 0),
+        makeQ("Umumiy", "Karbonat angidrid gazining formulasi qaysi?", ["CO2", "O2", "N2"], 0),
+        makeQ("Mantiqiy", "Qaysi jarayonda yangi modda hosil bo'ladi?", ["O'tin yonishida", "Suvning muzlashida", "Shisha sinishida"], 0),
+        makeQ("Umumiy", "Atom markazida qaysi zarrachalar joylashgan?", ["Proton va neytronlar", "Faqat elektronlar", "Faqat fotonlar"], 0),
+        makeQ("Mantiqiy", "Qaysi juftlikda ikkalasi ham gaz holatidagi modda?", ["Kislorod va azot", "Temir va mis", "Qum va tuz"], 0),
+        makeQ("Umumiy", "Vodorodning kimyoviy belgisi qanday?", ["H", "He", "Hg"], 0),
+        makeQ("Mantiqiy", "Tuz va suv aralashmasidan suvni bug'latib olish qanday usul?", ["Bug'latish (kristallash)", "Magnit bilan ajratish", "Filtrlab tozalash"], 0),
+        makeQ("Umumiy", "Yer atmosferasida eng ko'p uchraydigan gaz qaysi?", ["Azot", "Geliy", "Argon"], 0)
+      ]
+    };
+
+    const KEY = "bilimdon_v3_state";
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (raw && raw.questions) {
+          return {
+            questions: raw.questions,
+            done: Number(raw.done) || 0,
+            correct: Number(raw.correct) || 0
+          };
+        }
+      } catch (e) {}
+      return {
+        questions: structuredClone(INITIAL_Q),
+        done: 0,
+        correct: 0
+      };
+    }
+
+    let state = loadState();
+    let curSub = null;
+    let qIndex = 0;
+    let answered = false;
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    function renderStats() {
+      document.getElementById("stat-subjects").textContent = SUBJECTS.length;
+      document.getElementById("stat-done").textContent = state.done;
+      document.getElementById("stat-correct").textContent = state.correct;
+    }
+
+    function renderSubjects() {
+      const box = document.getElementById("subjects");
+      box.innerHTML = "";
+      SUBJECTS.forEach(s => {
+        const count = (state.questions[s.id] || []).length;
+        const el = document.createElement("div");
+        el.className = "subject" + (curSub === s.id ? " selected" : "");
+        el.innerHTML = `
+          <div class="icon">${s.icon}</div>
+          <div class="subject-name">${s.name}</div>
+          <div class="subject-count">${count} ta savol</div>
+        `;
+        el.onclick = () => startQuiz(s.id);
+        box.appendChild(el);
+      });
+    }
+
+    function startQuiz(id) {
+      curSub = id;
+      qIndex = 0;
+      renderSubjects();
+      document.getElementById("quiz-box").classList.remove("hidden");
+      showQ();
+      document.getElementById("quiz-box").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function showQ() {
+      const s = SUBJECTS.find(x => x.id === curSub);
+      const list = state.questions[curSub] || [];
+      answered = false;
+
+      document.getElementById("q-feedback").textContent = "";
+      document.getElementById("q-next").classList.add("hidden");
+      document.getElementById("q-restart").classList.add("hidden");
+
+      if (!list.length) {
+        document.getElementById("quiz-title").textContent = s.name;
+        document.getElementById("q-type").textContent = "Ma'lumot";
+        document.getElementById("q-text").textContent = "Bu fanda hozircha savol yo'q.";
+        document.getElementById("q-options").innerHTML = "";
+        return;
+      }
+
+      if (qIndex >= list.length) {
+        document.getElementById("quiz-title").textContent = `${s.name} — Yakun`;
+        document.getElementById("q-type").textContent = "Natija";
+        document.getElementById("q-text").textContent = `Tabriklaymiz! ${s.name} fanidagi barcha ${list.length} ta savolni yakunladingiz.`;
+        document.getElementById("q-options").innerHTML = "";
+        document.getElementById("q-restart").classList.remove("hidden");
+        return;
+      }
+
+      const item = list[qIndex];
+      document.getElementById("quiz-title").textContent = `${s.name} (${qIndex + 1} / ${list.length})`;
+      document.getElementById("q-type").textContent = item.type || "Savol";
+      document.getElementById("q-text").textContent = item.q;
+
+      const optBox = document.getElementById("q-options");
+      optBox.innerHTML = "";
+
+      item.o.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.className = "answer";
+        b.textContent = `${["A", "B", "C", "D"][idx] || idx + 1}) ${opt}`;
+        b.onclick = () => choose(idx, b);
+        optBox.appendChild(b);
+      });
+    }
+
+    function choose(idx, btn) {
+      if (answered) return;
+      answered = true;
+
+      const list = state.questions[curSub];
+      const item = list[qIndex];
+      const all = [...document.querySelectorAll(".answer")];
+      all.forEach(x => { x.disabled = true; });
+
+      state.done += 1;
+      const fb = document.getElementById("q-feedback");
+
+      if (idx === item.a) {
+        btn.classList.add("ok");
+        state.correct += 1;
+        fb.style.color = "var(--ok)";
+        fb.textContent = "To'g'ri javob! Barakalla.";
+      } else {
+        btn.classList.add("bad");
+        if (all[item.a]) all[item.a].classList.add("ok");
+        fb.style.color = "var(--bad)";
+        fb.textContent = `Noto'g'ri. To'g'ri javob: ${item.o[item.a]}`;
+      }
+
+      save();
+      renderStats();
+      document.getElementById("q-next").classList.remove("hidden");
+    }
+
+    document.getElementById("q-next").onclick = () => {
+      qIndex += 1;
+      showQ();
+    };
+
+    document.getElementById("q-restart").onclick = () => {
+      qIndex = 0;
+      showQ();
+    };
+
+    document.getElementById("quiz-back").onclick = () => {
+      curSub = null;
+      renderSubjects();
+      document.getElementById("quiz-box").classList.add("hidden");
+    };
+
+    const sel = document.getElementById("t-subject");
+    SUBJECTS.forEach(s => {
+      const o = document.createElement("option");
+      o.value = s.id;
+      o.textContent = s.name;
+      sel.appendChild(o);
+    });
+
+    document.getElementById("t-add").onclick = () => {
+      const sub = sel.value;
+      const q = document.getElementById("t-q").value.trim();
+      const a = document.getElementById("t-a").value.trim();
+      const b = document.getElementById("t-b").value.trim();
+      const c = document.getElementById("t-c").value.trim();
+      const ok = Number(document.getElementById("t-ok").value);
+      const msg = document.getElementById("t-msg");
+
+      if (!q || !a || !b || !c) {
+        msg.style.color = "var(--bad)";
+        msg.textContent = "Savol matni va barcha variantlarni to'ldiring.";
+        return;
+      }
+
+      state.questions[sub].push(makeQ("Qo'shilgan", q, [a, b, c], ok));
+      save();
+      renderSubjects();
+      renderAdmin();
+
+      document.getElementById("t-q").value = "";
+      document.getElementById("t-a").value = "";
+      document.getElementById("t-b").value = "";
+      document.getElementById("t-c").value = "";
+
+      msg.style.color = "var(--ok)";
+      msg.textContent = "Yangi savol muvaffaqiyatli qo'shildi!";
+    };
+
+    function renderAdmin() {
+      const tb = document.getElementById("a-table");
+      tb.innerHTML = "";
+      SUBJECTS.forEach(s => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${s.icon} ${s.name}</td><td>${(state.questions[s.id] || []).length} ta</td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    document.getElementById("a-reset").onclick = () => {
+      state.done = 0;
+      state.correct = 0;
+      save();
+      renderStats();
+      const msg = document.getElementById("a-msg");
+      msg.style.color = "var(--ok)";
+      msg.textContent = "Brauzerdagi natijalar tozalandi.";
+    };
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.tab;
+        ["student", "teacher", "admin"].forEach(name => {
+          document.getElementById("tab-" + name).classList.toggle("hidden", name !== t);
+        });
+        if (t === "admin") renderAdmin();
+      };
+    });
+
+    renderStats();
+    renderSubjects();
+    renderAdmin();
+  </script>
+</body>
+</html>
