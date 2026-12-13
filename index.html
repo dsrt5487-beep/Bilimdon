@@ -485,123 +485,33 @@
   </main>
 
   <script>
-    const SUBJECTS = [
-      { id: "math", name: "Matematika", icon: "➗" },
-      { id: "bio", name: "Biologiya", icon: "🧬" },
-      { id: "hist", name: "Tarix", icon: "🏛️" },
-      { id: "eng", name: "Ingliz tili", icon: "🔤" },
-      { id: "uz", name: "Ona tili", icon: "📝" },
-      { id: "chem", name: "Kimyo", icon: "🧪" }
+      const SUBJECTS = [
+  { id: "uz", name: "O'zbek tili", icon: "📖" },
+  { id: "math", name: "Matematika", icon: "📐" },
+  { id: "phys", name: "Fizika", icon: "⚛️" },
+  { id: "chem", name: "Kimyo", icon: "🧪" },
+  { id: "bio", name: "Biologiya", icon: "🧬" },
+  { id: "hist", name: "Tarix", icon: "🏛️" },
+  { id: "geo", name: "Geografiya", icon: "🌍" },
+  { id: "eng", name: "Ingliz tili", icon: "🇬🇧" },
+  { id: "info", name: "Informatika", icon: "💻" },
+  { id: "logic", name: "Mantiq", icon: "🧠" },
+  { id: "law", name: "Huquq asoslari", icon: "⚖️" },
+  { id: "econ", name: "Iqtisodiyot asoslari", icon: "📊" },
+  { id: "astro", name: "Astronomiya", icon: "🔭" },
+  { id: "eco", name: "Ekologiya", icon: "🌿" },
+  { id: "maqol", name: "Maqolni davom ettirish", icon: "💬" }
+];
+
     ];
 
     function makeQ(type, q, o, a) {
       return { type, q, o, a };
     }
 
-    const INITIAL_Q = {
-      math: [
-        makeQ("Mantiqiy", "Ketma-ketlikni davom ettiring: 2, 6, 12, 20, 30, ?", ["40", "42", "36"], 1),
-        makeQ("Umumiy", "15 ning 20% i nechiga teng?", ["3", "4.5", "5"], 0),
-        makeQ("Mantiqiy", "Agar 5 ta mushuk 5 ta sichqonni 5 daqiqada tutsa, 10 ta mushuk 10 ta sichqonni necha daqiqada tutadi?", ["10 daqiqa", "5 daqiqa", "2 daqiqa"], 1),
-        makeQ("Umumiy", "Kvadratning tomoni 7 sm bo'lsa, uning yuzi necha kv.sm?", ["28 kv.sm", "49 kv.sm", "14 kv.sm"], 1),
-        makeQ("Mantiqiy", "Qaysi son barcha natural sonlarga bo'linadi?", ["0", "1", "2"], 1),
-        makeQ("Umumiy", "3/4 kasr o'nli kasr ko'rinishida qanday yoziladi?", ["0.34", "0.75", "1.25"], 1),
-        makeQ("Mantiqiy", "Soat 15:00 da soat va minut millari orasidagi burchak necha gradus?", ["60°", "90°", "120°"], 1),
-        makeQ("Umumiy", "Eng kichik tub son qaysi?", ["1", "2", "3"], 1),
-        makeQ("Mantiqiy", "Qutida 4 ta oq va 6 ta qora shar bor. Kamida nechta shar olishda bitta oq shar chiqishi kafolatlanadi?", ["5 ta", "7 ta", "10 ta"], 1),
-        makeQ("Umumiy", "x + 18 = 43 tenglamada x nimaga teng?", ["25", "61", "23"], 0),
-        makeQ("Mantiqiy", "Bir yilda necha oy 28 kundan iborat?", ["Faqat 1 ta", "Barcha 12 ta oy", "2 ta"], 1),
-        makeQ("Umumiy", "Uchburchakning ichki burchaklari yig'indisi nechaga teng?", ["90°", "180°", "360°"], 1),
-        makeQ("Mantiqiy", "Agar bugun chorshanba bo'lsa, 100 kundan keyin haftaning qaysi kuni bo'ladi?", ["Juma", "Shanba", "Yakshanba"], 0),
-        makeQ("Umumiy", "1 kilogrammda necha gramm bor?", ["100 g", "1000 g", "10000 g"], 1),
-        makeQ("Mantiqiy", "Qaysi son o'zining kvadratiga teng?", ["0 va 1", "1 va 2", "0 va 2"], 0)
-      ],
-      bio: [
-        makeQ("Umumiy", "O'simliklarda fotosintez jarayoni asosan qayerda kechadi?", ["Ildizda", "Barg xloroplastlarida", "Poya po'stlog'ida"], 1),
-        makeQ("Mantiqiy", "Qaysi organizm o'simlik ham, hayvon ham emas, balki alohida shohlikka kiradi?", ["Zamburug'", "Kaktus", "Qaldirg'och"], 0),
-        makeQ("Umumiy", "Inson yuragi necha kameradan iborat?", ["2 ta", "3 ta", "4 ta"], 2),
-        makeQ("Mantiqiy", "Agar zanjirda: o't -> quyon -> tulki bo'lsa, quyonlar keskin kamaysa avval nima o'zgaradi?", ["Tulki oziqasi kamayadi", "O'tlar qurib qoladi", "Tulki ko'payadi"], 0),
-        makeQ("Umumiy", "DNK molekulasi asosan hujayraning qaysi qismida joylashgan?", ["Yadroda", "Ribosomada", "Hujayra qobig'ida"], 0),
-        makeQ("Mantiqiy", "Qaysi hayvon sutemizuvchi emas?", ["Ko'rshapalak", "Delfin", "Timsah"], 2),
-        makeQ("Umumiy", "O'simliklarning suv va mineral moddalarni so'ruvchi organi qaysi?", ["Ildiz", "Gul", "Meva"], 0),
-        makeQ("Mantiqiy", "Nima uchun kaktus barglari tikanga aylangan?", ["Suv bug'lanishini kamaytirish uchun", "Quyosh nurini to'sish uchun", "Tuproqni yumshatish uchun"], 0),
-        makeQ("Umumiy", "Inson tanasidagi eng katta ichki a'zo qaysi?", ["Jigar", "Buyrak", "O'pka"], 0),
-        makeQ("Mantiqiy", "Fotosintez uchun quyidagilardan qaysi biri zarur emas?", ["Karbonat angidrid", "Quyosh nuri", "Osh tuzi"], 2),
-        makeQ("Umumiy", "Qon guruhlarini aniqlashda qaysi oqsillar muhim?", ["A va B antigenlar", "Kalsiy ionlari", "Kraxmal zarralari"], 0),
-        makeQ("Mantiqiy", "Qaysi juftlikda ikkalasi ham umurtqasiz jonivor?", ["Chumoli va o'rgimchak", "Qurbaqa va kapalak", "Baliq va chuvalchang"], 0),
-        makeQ("Umumiy", "O'simliklarga yashil rang beruvchi pigment qaysi?", ["Xlorofill", "Melanin", "Gemoglobin"], 0),
-        makeQ("Mantiqiy", "Kunduzi uxlab, kechasi faol bo'ladigan hayvon qaysi?", ["Boyqush", "Sigir", "Tovuq"], 0),
-        makeQ("Umumiy", "Inson nafas olganda qaysi gazni ko'proq yutadi?", ["Kislorod", "Azot sof holda", "Is gazi"], 0)
-      ],
-      hist: [
-        makeQ("Umumiy", "Samarqand shahri qaysi buyuk davlat poytaxti bo'lgan?", ["Amir Temur davlati", "Qadimgi Rim", "Karfagen"], 0),
-        makeQ("Mantiqiy", "Agar biror voqea miloddan avvalgi 150-yilda sodir bo'lgan bo'lsa, u nechanchi asrga kiradi?", ["I asr", "II asr", "III asr"], 1),
-        makeQ("Umumiy", "Buyuk Ipak yo'li nimani bog'lagan?", ["Sharq va G'arb o'rtasidagi savdo-madaniy aloqalarni", "Faqat ikkita orolni", "Shimoliy va Janubiy qutbni"], 0),
-        makeQ("Mantiqiy", "Tarixiy manba va afsonaning asosiy farqi nimada?", ["Manba dalil va hujjatlarga tayanadi", "Afsona har doim aniq sanaga ega", "Manba faqat she'r shaklida bo'ladi"], 0),
-        makeQ("Umumiy", "Qog'oz ixtirosi qaysi mamlakat bilan bog'liq?", ["Xitoy", "Misr", "Gretsiya"], 0),
-        makeQ("Mantiqiy", "Yozuv paydo bo'lishi tarix davrlarini ajratishda nega muhim?", ["Voqealar yozma manbalarda qayd etila boshlaydi", "Tog'lar paydo bo'lganini ko'rsatadi", "Fasllar almashinuvini belgilaydi"], 0),
-        makeQ("Umumiy", "Al-Xorazmiy qaysi fanlar rivojiga katta hissa qo'shgan?", ["Matematika, astronomiya va geografiya", "Faqat dengizchilik", "Me'morchilik va haykaltaroshlik"], 0),
-        makeQ("Mantiqiy", "Qaysi tushuncha vaqt o'lchovi hisoblanadi?", ["Asr", "Imperiya", "Xronika"], 0),
-        makeQ("Umumiy", "Qadimgi Misrda yozuvning qaysi turi keng qo'llanilgan?", ["Iyeroglif", "Kirillitsa", "Lotin alifbosi"], 0),
-        makeQ("Mantiqiy", "Hunarmandchilikning rivojlanishi savdo-sotiqqa qanday ta'sir qilgan?", ["Bozor va almashinuvni kengaytirgan", "Savdoni butunlay to'xtatgan", "Shaharlar yo'qolishiga olib kelgan"], 0),
-        makeQ("Umumiy", "Abu Ali ibn Sino qaysi sohada jahonga mashhur?", ["Tibbiyot va falsafa", "Kema qurish", "Radiotexnika"], 0),
-        makeQ("Mantiqiy", "Arxeologik qazilmalar asosan nimani o'rganishga yordam beradi?", ["Moddiy madaniyat yodgorliklarini", "Havo haroratini", "Kompyuter dasturlarini"], 0),
-        makeQ("Umumiy", "Olimpiya o'yinlari qadimda qaysi mamlakatda vujudga kelgan?", ["Qadimgi Yunoniston", "Yaponiya", "Kanada"], 0),
-        makeQ("Mantiqiy", "Karvon yo'llari bo'ylab rabot va karvonsaroylar qurilishining sababi nima edi?", ["Savdogarlar xavfsizligi va dam olishi uchun", "Faqat harbiy mashq uchun", "Daryoni to'sish uchun"], 0),
-        makeQ("Umumiy", "Kitob bosish dastgohini Yevropada kim takomillashtirgan?", ["Iogann Gutenberg", "Jeyms Uatt", "Galiley"], 0)
-      ],
-      eng: [
-        makeQ("Umumiy", "Choose the correct plural of 'child':", ["Childs", "Children", "Childes"], 1),
-        makeQ("Mantiqiy", "If 'Book' relates to 'Read', what relates to 'Pen'?", ["Write", "Sleep", "Run"], 0),
-        makeQ("Umumiy", "She ___ to school every morning.", ["go", "goes", "going"], 1),
-        makeQ("Mantiqiy", "Which word is the odd one out?", ["Apple", "Banana", "Carrot"], 2),
-        makeQ("Umumiy", "What is the opposite of 'fast'?", ["Quick", "Slow", "Tall"], 1),
-        makeQ("Mantiqiy", "If today is Monday, what day is two days after tomorrow?", ["Thursday", "Friday", "Wednesday"], 1),
-        makeQ("Umumiy", "Choose the correct article: '___ honest man'.", ["A", "An", "The"], 1),
-        makeQ("Mantiqiy", "Complete the pattern: Big -> Bigger, Small -> ___", ["Smallest", "Smaller", "Small"], 1),
-        makeQ("Umumiy", "They ___ football yesterday.", ["play", "played", "plays"], 1),
-        makeQ("Mantiqiy", "Which word means 'very happy'?", ["Delighted", "Tired", "Angry"], 0),
-        makeQ("Umumiy", "Translate into Uzbek: 'Knowledge is power'.", ["Bilim — kuchdir", "Vaqt — oltin", "Do'stlik — bebaho"], 0),
-        makeQ("Mantiqiy", "If 'Hot' is opposite to 'Cold', what is opposite to 'Empty'?", ["Full", "Open", "Clean"], 0),
-        makeQ("Umumiy", "There ___ many books on the table.", ["is", "are", "was"], 1),
-        makeQ("Mantiqiy", "Which letter comes next: A, C, E, G, ___?", ["H", "I", "J"], 1),
-        makeQ("Umumiy", "What does 'Thank you' mean?", ["Kechirasiz", "Rahmat", "Xayr"], 1)
-      ],
-      uz: [
-        makeQ("Umumiy", "Tovushlarni yozuvda ifodalash uchun ishlatiladigan belgi nima deyiladi?", ["Harf", "Bo'g'in", "Gap"], 0),
-        makeQ("Mantiqiy", "Qaysi so'z ko'chma ma'noda ishlatilgan?", ["Tosh yurak", "Tosh ko'prik", "Tosh devor"], 0),
-        makeQ("Umumiy", "Ot so'z turkumi nimani bildiradi?", ["Predmet va shaxs nomini", "Harakatni", "Belgi-xususiyatni"], 0),
-        makeQ("Mantiqiy", "'Kitob', 'daftar', 'qalam' so'zlarini birlashtiruvchi umumiy tushuncha qaysi?", ["O'quv qurollari", "Mebellar", "Kiyim-kechak"], 0),
-        makeQ("Umumiy", "Ma'nosi bir-biriga yaqin so'zlar nima deyiladi?", ["Sinonimlar", "Antonimlar", "Omonimlar"], 0),
-        makeQ("Mantiqiy", "'Oq' va 'qora' so'zlari qanday munosabatda?", ["Antonimlar", "Sinonimlar", "Paronimlar"], 0),
-        makeQ("Umumiy", "Gap oxirida his-hayajonni ifodalash uchun qaysi tinish belgisi qo'yiladi?", ["Undov belgisi (!)", "Vergul (,)", "Nuqtali vergul (;)"], 0),
-        makeQ("Mantiqiy", "'Til — millat ko'zgusi' maqoli nimani anglatadi?", ["Til xalq madaniyati va tarixini aks ettiradi", "Ko'zguda faqat til ko'rinadi", "Til faqat yozuvdan iborat"], 0),
-        makeQ("Umumiy", "Sifat so'z turkumi qaysi so'roqlarga javob beradi?", ["Qanday? Qanaqa?", "Kim? Nima?", "Nima qildi?"], 0),
-        makeQ("Mantiqiy", "Qaysi qatordagi barcha so'zlar fe'l turkumiga kiradi?", ["Yozdi, o'qiydi, kuldi", "Kitob, yozdi, tez", "Chiroyli, baland, maktab"], 0),
-        makeQ("Umumiy", "Gapning bosh bo'laklari qaysilar?", ["Ega va kesim", "Aniqlovchi va to'ldiruvchi", "Hol va undalma"], 0),
-        makeQ("Mantiqiy", "'Suvdek tiniq' birikmasi qanday ifoda?", ["O'xshatish", "Tenglama", "Atama"], 0),
-        makeQ("Umumiy", "Ma'nosi qarama-qarshi so'zlar nima deyiladi?", ["Antonimlar", "Sinonimlar", "Ibora"], 0),
-        makeQ("Mantiqiy", "'Yuzini yerga qaratmoq' iborasi nimani bildiradi?", ["Uyatga qolmoq", "Yerga qarab yurmoq", "Xursand bo'lmoq"], 0),
-        makeQ("Umumiy", "Alifbo tartibida 'M' harfidan keyin qaysi harf keladi?", ["N", "L", "O"], 0)
-      ],
-      chem: [
-        makeQ("Umumiy", "Suvning kimyoviy formulasi qanday yoziladi?", ["H2O", "CO2", "NaCl"], 0),
-        makeQ("Mantiqiy", "Agar modda faqat bir xil turdagi atomlardan tashkil topgan bo'lsa, u qanday modda?", ["Oddiy modda", "Murakkab modda", "Aralashma"], 0),
-        makeQ("Umumiy", "Osh tuzining asosiy kimyoviy birikmasi qaysi?", ["NaCl", "H2SO4", "CaCO3"], 0),
-        makeQ("Mantiqiy", "Temir mix nam havoda zanglab qolsa, bu qanday hodisa?", ["Kimyoviy hodisa", "Faqat agregat holat o'zgarishi", "Magnitlanish"], 0),
-        makeQ("Umumiy", "Davriy jadvalda kislorodning tartib raqami nechiga teng?", ["8", "6", "16"], 0),
-        makeQ("Mantiqiy", "Muzning erib suvga aylanishi qanday hodisaga misol?", ["Fizik hodisa", "Yonish reaksiyasi", "Yadro parchalanishi"], 0),
-        makeQ("Umumiy", "Moddalarning qattiq, suyuq va gaz holatlari nima deyiladi?", ["Agregat holatlar", "Izotoplar", "Allotropiya"], 0),
-        makeQ("Mantiqiy", "Shakar suvda eriganda uning shirin ta'mi saqlanib qolishi nimani ko'rsatadi?", ["Kimyoviy tarkibi o'zgarmaganini", "Yangi modda hosil bo'lganini", "Shakar yo'qolganini"], 0),
-        makeQ("Umumiy", "Karbonat angidrid gazining formulasi qaysi?", ["CO2", "O2", "N2"], 0),
-        makeQ("Mantiqiy", "Qaysi jarayonda yangi modda hosil bo'ladi?", ["O'tin yonishida", "Suvning muzlashida", "Shisha sinishida"], 0),
-        makeQ("Umumiy", "Atom markazida qaysi zarrachalar joylashgan?", ["Proton va neytronlar", "Faqat elektronlar", "Faqat fotonlar"], 0),
-        makeQ("Mantiqiy", "Qaysi juftlikda ikkalasi ham gaz holatidagi modda?", ["Kislorod va azot", "Temir va mis", "Qum va tuz"], 0),
-        makeQ("Umumiy", "Vodorodning kimyoviy belgisi qanday?", ["H", "He", "Hg"], 0),
-        makeQ("Mantiqiy", "Tuz va suv aralashmasidan suvni bug'latib olish qanday usul?", ["Bug'latish (kristallash)", "Magnit bilan ajratish", "Filtrlab tozalash"], 0),
-        makeQ("Umumiy", "Yer atmosferasida eng ko'p uchraydigan gaz qaysi?", ["Azot", "Geliy", "Argon"], 0)
-      ]
-    };
+    const INITIAL_Q = {};
+
+              
 
     const KEY = "bilimdon_v3_state";
 
@@ -627,6 +537,44 @@
     let curSub = null;
     let qIndex = 0;
     let answered = false;
+    
+async function loadQuestionsFromJSON() {
+  try {
+    const res = await fetch("./questions.json");
+    if (!res.ok) return;
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.questions || []);
+    if (!list.length) return;
+
+    const grouped = {};
+    SUBJECTS.forEach(s => {
+      grouped[s.name] = [];
+    });
+
+    list.forEach(item => {
+      const subName = item.subject;
+      if (!subName) return;
+      if (!grouped[subName]) grouped[subName] = [];
+
+      const qType = item.type === "logic" ? "Mantiqiy" : "Umumiy";
+      const qText = item.question || item.q || "";
+      const qOpts = item.options || item.o || [];
+      const qAns = item.answer || item.a || "";
+
+      grouped[subName].push(makeQ(qType, qText, qOpts, qAns));
+    });
+
+    state.questions = grouped;
+    save();
+    renderStats();
+    renderSubjects();
+    if (typeof renderAdmin === "function") renderAdmin();
+  } catch (err) {
+    console.error("questions.json yuklanmadi:", err);
+  }
+}
+
+loadQuestionsFromJSON();
 
     function save() {
       localStorage.setItem(KEY, JSON.stringify(state));
