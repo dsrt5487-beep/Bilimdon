@@ -544,7 +544,7 @@ async function loadQuestionsFromJSON() {
     const list = Array.isArray(data) ? data : (data.questions || []);
     if (!list.length) return;
 
-          const grouped = {};
+        const grouped = {};
       SUBJECTS.forEach(s => {
         grouped[s.id] = [];
       });
@@ -562,15 +562,27 @@ async function loadQuestionsFromJSON() {
 
         const qType = item.type === "logic" ? "logic" : "general";
         const qText = item.question || item.q || "";
-        const qOpts = item.options || item.o || [];
-        const qAns = item.answer || item.a || 0;
+        const qOpts = Array.isArray(item.options) ? item.options : (Array.isArray(item.o) ? item.o : []);
+
+        let qAns = item.answer !== undefined ? item.answer : (item.a !== undefined ? item.a : 0);
+        if (typeof qAns === "string" && qOpts.length) {
+          const idx = qOpts.indexOf(qAns);
+          if (idx !== -1) qAns = idx;
+        }
 
         grouped[targetId].push(makeQ(qType, qText, qOpts, qAns));
       });
 
+      state.questions = grouped;
+      save();
+      renderStats();
+      renderSubjects();
+      if (typeof renderAdmin === "function") renderAdmin();
+    } catch (err) {
+      console.error("questions.json yuklanmadi:", err);
+      alert("JSON xato: " + err.message);
+    }
 
-    state.questions = grouped;
-    save();
     renderStats();
     renderSubjects();
     if (typeof renderAdmin === "function") renderAdmin();
