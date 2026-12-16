@@ -544,23 +544,30 @@ async function loadQuestionsFromJSON() {
     const list = Array.isArray(data) ? data : (data.questions || []);
     if (!list.length) return;
 
-    const grouped = {};
-    SUBJECTS.forEach(s => {
-      grouped[s.name] = [];
-    });
+          const grouped = {};
+      SUBJECTS.forEach(s => {
+        grouped[s.id] = [];
+      });
 
-    list.forEach(item => {
-      const subName = item.subject;
-      if (!subName) return;
-      if (!grouped[subName]) grouped[subName] = [];
+      list.forEach(item => {
+        const rawSub = String(item.subject || "").trim().toLowerCase();
+        if (!rawSub) return;
 
-      const qType = item.type === "logic" ? "Mantiqiy" : "Umumiy";
-      const qText = item.question || item.q || "";
-      const qOpts = item.options || item.o || [];
-      const qAns = item.answer || item.a || "";
+        const matched = SUBJECTS.find(
+          s => s.id.toLowerCase() === rawSub || s.name.toLowerCase() === rawSub
+        );
+        const targetId = matched ? matched.id : rawSub;
 
-      grouped[subName].push(makeQ(qType, qText, qOpts, qAns));
-    });
+        if (!grouped[targetId]) grouped[targetId] = [];
+
+        const qType = item.type === "logic" ? "logic" : "general";
+        const qText = item.question || item.q || "";
+        const qOpts = item.options || item.o || [];
+        const qAns = item.answer || item.a || 0;
+
+        grouped[targetId].push(makeQ(qType, qText, qOpts, qAns));
+      });
+
 
     state.questions = grouped;
     save();
