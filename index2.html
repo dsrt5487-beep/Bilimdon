@@ -1,1 +1,356 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10172e">
+<title>Bilimdon Global</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+ min-height:100vh;
+}
+header{
+ padding:22px 18px;
+ background:linear-gradient(120deg,#243b85,#713cc5);
+ border-radius:0 0 25px 25px;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.sub{color:#d9d9ff;font-size:12px;margin-top:5px}
+main{max-width:850px;margin:auto;padding:18px}
+.card{
+ background:#171f38;
+ border:1px solid #293454;
+ border-radius:18px;
+ padding:17px;
+ margin:14px 0;
+}
+h2{font-size:19px}
+input,select{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #475477;background:#10172e;
+ color:white;font-size:16px;margin:8px 0;
+}
+button{
+ border:0;border-radius:12px;padding:13px 17px;
+ background:#6578ff;color:white;font-weight:bold;
+ font-size:15px;cursor:pointer;
+}
+button:disabled{opacity:.4}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.subject{
+ background:#202b4a;border:1px solid #35466d;
+ border-radius:15px;padding:15px 10px;
+ text-align:center;cursor:pointer;
+}
+.subject:active{transform:scale(.97)}
+.subject strong{display:block;margin-bottom:7px}
+.small{font-size:12px;color:#aebce0}
+.option{
+ display:block;width:100%;text-align:left;
+ background:#263454;margin:9px 0;
+ border:1px solid #405477;
+}
+.option.selected{background:#344e99;border:2px solid #8ea3ff}
+.option.correct{background:#176b50}
+.option.wrong{background:#873c50}
+.hidden{display:none}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.progress{height:8px;background:#303c5b;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:#8b78ff;width:0}
+footer{text-align:center;color:#8491b4;padding:20px;font-size:12px}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">🌍 BILIMDON</div>
+ <div class="sub">GLOBAL EDUCATION PLATFORM</div>
+</header>
+
+<main>
+<section id="home">
+ <div class="card">
+  <div class="row">
+   <div>
+    <div class="small">XUSH KELIBSIZ!</div>
+    <h2 id="welcome">Salom, Mohi!</h2>
+   </div>
+   <div style="font-size:35px">🎓</div>
+  </div>
+  <input id="userName" placeholder="Ismingiz" value="Mohi">
+  <button onclick="saveProfile()">Profilni saqlash</button>
+ </div>
+
+ <div class="card">
+  <div class="row">
+   <h2>🌐 Til tanlash</h2>
+   <span class="small">55+ til</span>
+  </div>
+  <select id="language" onchange="saveLanguage()"></select>
+  <p class="small">Til tanlovi saqlanadi. Boshqa tillardagi to‘liq interfeys va savol tarjimalari keyingi bosqichda ulanadi.</p>
+ </div>
+
+ <div class="card">
+  <div class="row">
+   <h2>📚 Fanlar</h2>
+   <span class="small" id="totalSubjects">Yuklanmoqda...</span>
+  </div>
+  <div class="small" id="status">Savollar yuklanmoqda...</div>
+  <div class="grid" id="subjects"></div>
+ </div>
+
+ <div class="card">
+  <h2>🏆 Mening natijalarim</h2>
+  <div class="row">
+   <div>Testlar: <strong id="tests">0</strong></div>
+   <div>Ball: <strong id="points">0</strong></div>
+  </div>
+  <p class="small">Natijalar ushbu qurilmada saqlanadi.</p>
+ </div>
+</section>
+
+<section id="quiz" class="hidden">
+ <div class="card">
+  <div class="row">
+   <button onclick="goHome()">← Orqaga</button>
+   <span id="quizSubject" class="small"></span>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p class="small" id="counter"></p>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <p id="feedback"></p>
+  <button id="next" onclick="nextQuestion()" disabled>Keyingi savol →</button>
+ </div>
+</section>
+
+<section id="result" class="hidden">
+ <div class="card" style="text-align:center">
+  <div style="font-size:55px">🏆</div>
+  <h2>Test yakunlandi!</h2>
+  <h1 id="score"></h1>
+  <p id="resultText"></p>
+  <button onclick="goHome()">Bosh sahifaga qaytish</button>
+ </div>
+</section>
+</main>
+
+<footer>© Bilimdon Global — Bilim bilan kelajak sari</footer>
+
+<script>
+const SUBJECTS = [
+ ["uz","O'zbek tili","📖"],
+ ["math","Matematika","📐"],
+ ["phys","Fizika","⚛️"],
+ ["chem","Kimyo","🧪"],
+ ["bio","Biologiya","🧬"],
+ ["hist","Tarix","🏛️"],
+ ["geo","Geografiya","🌍"],
+ ["eng","Ingliz tili","🇬🇧"],
+ ["info","Informatika","💻"],
+ ["logic","Mantiq","🧠"],
+ ["law","Huquq asoslari","⚖️"],
+ ["econ","Iqtisodiyot asoslari","📊"],
+ ["astro","Astronomiya","🔭"],
+ ["eco","Ekologiya","🌿"],
+ ["maqol","Maqolni davom ettirish","📜"]
+];
+
+const LANGUAGES = [
+"🇺🇿 O‘zbekcha","🇬🇧 English","🇷🇺 Русский","🇹🇷 Türkçe",
+"🇸🇦 العربية","🇩🇪 Deutsch","🇫🇷 Français","🇪🇸 Español",
+"🇮🇹 Italiano","🇵🇹 Português","🇨🇳 中文","🇯🇵 日本語",
+"🇰🇷 한국어","🇮🇳 हिन्दी","বাংলা","اردو","فارسی",
+"Қазақша","Кыргызча","Тоҷикӣ","Türkmençe",
+"Azərbaycan dili","Українська","Polski","Nederlands",
+"Svenska","Norsk","Dansk","Suomi","Ελληνικά",
+"עברית","ไทย","Tiếng Việt","Bahasa Indonesia",
+"Bahasa Melayu","Filipino","Kiswahili","አማርኛ",
+"ქართული","Հայերեն","Română","Magyar",
+"Čeština","Slovenčina","Български","Hrvatski",
+"Српски","Slovenščina","Македонски","Shqip",
+"नेपाली","සිංහල","မြန်မာ","ខ្មែរ",
+"Lao","Монгол","ქართული","Íslenska"
+];
+
+let allQuestions=[];
+let currentQuestions=[];
+let qIndex=0;
+let correctCount=0;
+let selectedAnswer=null;
+let currentSubject="";
+
+const $=id=>document.getElementById(id);
+
+function saveProfile(){
+ const name=$("userName").value.trim()||"Mohi";
+ localStorage.setItem("bilimdon_name",name);
+ $("userName").value=name;
+ $("welcome").textContent="Salom, "+name+"!";
+}
+
+function saveLanguage(){
+ localStorage.setItem("bilimdon_language",$("language").value);
+}
+
+function loadProfile(){
+ const name=localStorage.getItem("bilimdon_name")||"Mohi";
+ $("userName").value=name;
+ $("welcome").textContent="Salom, "+name+"!";
+ LANGUAGES.forEach((lang,i)=>{
+  const opt=document.createElement("option");
+  opt.value=lang;
+  opt.textContent=lang;
+  $("language").appendChild(opt);
+ });
+ $("language").value=localStorage.getItem("bilimdon_language")||LANGUAGES[0];
+}
+
+async function loadQuestions(){
+ try{
+  const response=await fetch("./questions.json");
+  if(!response.ok) throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  allQuestions=Array.isArray(data)?data:
+    (Array.isArray(data.questions)?data.questions:[]);
+  if(!allQuestions.length) throw new Error("Savollar topilmadi");
+  renderSubjects();
+  $("status").textContent="✅ "+allQuestions.length+" ta savol yuklandi!";
+ }catch(error){
+  $("status").textContent="❌ Savollar yuklanmadi: "+error.message+
+   ". GitHub Pages manzilini va JSON faylini tekshiring.";
+ }
+}
+
+function renderSubjects(){
+ const container=$("subjects");
+ container.innerHTML="";
+ let count=0;
+
+ SUBJECTS.forEach(([id,name,icon])=>{
+  const questions=allQuestions.filter(q=>
+   String(q.subject||"").trim().toLowerCase()===name.toLowerCase()
+  );
+  if(!questions.length) return;
+  count++;
+  const div=document.createElement("div");
+  div.className="subject";
+  div.innerHTML="<strong>"+icon+" "+name+"</strong>"+
+   '<span class="small">'+questions.length+" ta savol</span>";
+  div.onclick=()=>startQuiz(name);
+  container.appendChild(div);
+ });
+
+ $("totalSubjects").textContent=count+" ta fan";
+ if(!count){
+  $("status").textContent="Fan nomlari JSON va dastur ro‘yxatida mos kelmadi.";
+ }
+}
+
+function startQuiz(subject){
+ currentSubject=subject;
+ currentQuestions=allQuestions.filter(q=>
+  String(q.subject||"").trim().toLowerCase()===subject.toLowerCase()
+ );
+ qIndex=0;
+ correctCount=0;
+ $("home").classList.add("hidden");
+ $("result").classList.add("hidden");
+ $("quiz").classList.remove("hidden");
+ $("quizSubject").textContent=subject;
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=currentQuestions[qIndex];
+ if(!q){finishQuiz();return;}
+ selectedAnswer=null;
+ $("counter").textContent=(qIndex+1)+" / "+currentQuestions.length;
+ $("bar").style.width=((qIndex+1)/currentQuestions.length*100)+"%";
+ $("question").textContent=q.question||q.q||"Savol matni topilmadi";
+ $("options").innerHTML="";
+ $("feedback").textContent="";
+ $("next").disabled=true;
+ const opts=Array.isArray(q.options)?q.options:[];
+ opts.forEach(option=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=option;
+  btn.onclick=()=>checkAnswer(option,q,btn);
+  $("options").appendChild(btn);
+ });
+ if(!opts.length){
+  $("feedback").textContent="Bu savol uchun javob variantlari topilmadi.";
+ }
+ $("next").textContent=qIndex===currentQuestions.length-1?
+  "Natijani ko‘rish":"Keyingi savol →";
+}
+
+function checkAnswer(option,q,button){
+ if(selectedAnswer!==null)return;
+ selectedAnswer=option;
+ const answer=String(q.answer??"").trim().toLowerCase();
+ const chosen=String(option).trim().toLowerCase();
+ const isCorrect=chosen===answer;
+ if(isCorrect){
+  correctCount++;
+  button.classList.add("correct");
+  $("feedback").textContent="✅ To‘g‘ri javob!";
+ }else{
+  button.classList.add("wrong");
+  $("feedback").textContent="❌ Noto‘g‘ri. To‘g‘ri javob: "+q.answer;
+  [...$("options").children].forEach(btn=>{
+   if(btn.textContent.trim().toLowerCase()===answer)
+    btn.classList.add("correct");
+  });
+ }
+ $("next").disabled=false;
+}
+
+function nextQuestion(){
+ qIndex++;
+ if(qIndex>=currentQuestions.length){finishQuiz();}
+ else showQuestion();
+}
+
+function finishQuiz(){
+ $("quiz").classList.add("hidden");
+ $("result").classList.remove("hidden");
+ const percent=Math.round(correctCount/currentQuestions.length*100);
+ $("score").textContent=correctCount+" / "+currentQuestions.length;
+ $("resultText").textContent="Natijangiz: "+percent+"%";
+ const tests=Number(localStorage.getItem("bilimdon_tests")||0)+1;
+ const points=Number(localStorage.getItem("bilimdon_points")||0)+correctCount;
+ localStorage.setItem("bilimdon_tests",tests);
+ localStorage.setItem("bilimdon_points",points);
+ updateStats();
+}
+
+function updateStats(){
+ $("tests").textContent=localStorage.getItem("bilimdon_tests")||0;
+ $("points").textContent=localStorage.getItem("bilimdon_points")||0;
+}
+
+function goHome(){
+ $("quiz").classList.add("hidden");
+ $("result").classList.add("hidden");
+ $("home").classList.remove("hidden");
+}
+
+loadProfile();
+updateStats();
+loadQuestions();
+</script>
+</body>
+</html>
+
