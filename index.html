@@ -534,82 +534,82 @@
     let state = loadState();
     let curSub = null;
     let qIndex = 0;
-    let answered = false;
-
-    async function loadQuestionsFromJSON() {... }
+    let let currentQuestions = [];
+let score = 0;
+let selectedAnswer = null;
+      
+async function loadQuestionsFromJSON() {
   try {
     const res = await fetch("./questions.json");
+
     if (!res.ok) {
-      throw new Error("HTTP " + res.status);
+      throw new Error("questions.json topilmadi: " + res.status);
     }
 
     const data = await res.json();
-    const list = Array.isArray(data) ? data : (data.questions || []);
+    const list = Array.isArray(data)
+      ? data
+      : (data.questions || []);
+
     if (!list.length) {
-      throw new Error("questions.json bo'sh");
+      throw new Error("Savollar ro'yxati bo'sh!");
     }
 
     const grouped = {};
+
     SUBJECTS.forEach(s => {
       grouped[s.id] = [];
     });
 
     list.forEach(item => {
-      const rawSub = String(item.subject || "").trim().toLowerCase();
-      if (!rawSub) return;
+      const rawSub = String(item.subject || "")
+        .trim().toLowerCase();
 
-      const matched = SUBJECTS.find(
-        s => s.id.toLowerCase() === rawSub || s.name.toLowerCase() === rawSub
+      const matched = SUBJECTS.find(s =>
+        s.id.toLowerCase() === rawSub ||
+        s.name.toLowerCase() === rawSub
       );
-      const targetId = matched ? matched.id : rawSub;
 
-      if (!grouped[targetId]) grouped[targetId] = [];
+      if (!matched) return;
 
-      const qType = item.type === "logic" ? "logic" : "general";
-      const qText = item.question || item.q || "";
-      const qOpts = Array.isArray(item.options) ? item.options : (Array.isArray(item.o) ? item.o : []);
+      const options = item.options || item.o || [];
 
-      let qAns = item.answer !== undefined ? item.answer : (item.a !== undefined ? item.a : 0);
-      if (typeof qAns === "string" && qOpts.length) {
-        const idx = qOpts.indexOf(qAns);
-        if (idx !== -1) qAns = idx;
+      let answer = item.answer ?? item.a ?? 0;
+
+      if (typeof answer === "string") {
+        const index = options.indexOf(answer);
+
+        if (index !== -1) {
+          answer = index;
+        } else if (/^[A-D]$/i.test(answer)) {
+          answer = answer.toUpperCase().charCodeAt(0) - 65;
+        }
       }
 
-      grouped[targetId].push(makeQ(qType, qText, qOpts, qAns));
+      grouped[matched.id].push({
+        type: item.type === "logic" ? "Mantiqiy" : "Umumiy",
+        q: item.question || item.q || "",
+        o: options,
+        a: Number(answer)
+      });
     });
 
     state.questions = grouped;
-    if (typeof save === "function") save();
-    if (typeof renderStats === "function") renderStats();
-    if (typeof renderSubjects === "function") renderSubjects();
-    if (typeof renderAdmin === "function") renderAdmin();
-  } catch (err) {
-    console.error("questions.json yuklanmadi:", err);
-    alert("Xato: " + err.message);
-  }
-
-
-      });
-
-      state.questions = grouped;
-      save();
-      renderStats();
-      renderSubjects();
-      if (typeof renderAdmin === "function") renderAdmin();
-    } catch (err) {
-      console.error("questions.json yuklanmadi:", err);
-      alert("JSON xato: " + err.message);
-    }
-
+    save();
     renderStats();
     renderSubjects();
-    if (typeof renderAdmin === "function") renderAdmin();
+    renderAdmin();
+
+    console.log("Savollar yuklandi:", list.length);
+
   } catch (err) {
-    console.error("questions.json yuklanmadi:", err);
+    console.error("Xatolik:", err);
+    alert("Savollar yuklanmadi: " + err.message);
   }
 }
 
 loadQuestionsFromJSON();
+
 
     function save() {
       localStorage.setItem(KEY, JSON.stringify(state));
